@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#73c9f4" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="小麦芽语文闯关" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta
+      name="description"
+      content="小麦芽二年级上册语文期末复习闯关游戏：课文、字词、古诗、阅读和表达。"
+    />
+    <title>小麦芽 · 语文期末闯关</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c94f42'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='40' fill='%23fffaf0'%3E文%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261206-mobile-v1" />
+    <script>
+      (() => {
+        const pageVersion = "20261206-mobile-v1";
+        async function checkForUpdate() {
+          try {
+            const versionUrl = new URL("version.json", document.baseURI);
+            versionUrl.searchParams.set("_", Date.now().toString());
+            const response = await fetch(versionUrl, { cache: "no-store" });
+            if (!response.ok) return;
+            const latestVersion = String((await response.json()).version || "");
+            if (!latestVersion || latestVersion === pageVersion) return;
+            const nextUrl = new URL(window.location.href);
+            if (nextUrl.searchParams.get("_v") === latestVersion) return;
+            nextUrl.searchParams.set("_v", latestVersion);
+            window.location.replace(nextUrl.href);
+          } catch {
+            // 离线时继续使用已经打开的版本，不影响本机闯关记录。
+          }
+        }
+        checkForUpdate();
+        window.addEventListener("pageshow", (event) => event.persisted && checkForUpdate());
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) checkForUpdate();
+        });
+      })();
+    </script>
+  </head>
+  <body data-active-screen="introScreen">
+    <div class="ambient" aria-hidden="true">
+      <span class="cloud cloud-one"></span>
+      <span class="cloud cloud-two"></span>
+      <span class="paper paper-one">◇</span>
+      <span class="paper paper-two">◇</span>
+      <span class="paper paper-three">◇</span>
+    </div>
+
+    <header class="topbar">
+      <button class="brand-button" id="brandButton" type="button" aria-label="返回冒险地图">
+        <span class="brand-seal">文</span>
+        <span>
+          <strong>麦芽文境</strong>
+          <small>二上语文 · 期末闯关季</small>
+        </span>
+      </button>
+      <button class="friend-top-button" id="friendInviteButton" type="button">
+        <span class="friend-top-icon" aria-hidden="true">👭</span>
+        <span>
+          <small>闺蜜邻居</small>
+          <strong id="friendInviteButtonText">邀请闺蜜一起来当邻居</strong>
+        </span>
+        <span class="friend-top-arrow" aria-hidden="true">→</span>
+      </button>
+      <div class="top-actions">
+        <div class="star-pill" aria-label="已收集星星">
+          <span aria-hidden="true">✦</span>
+          <strong id="globalStars">0</strong>
+        </div>
+        <div class="coin-pill" aria-label="可用梦想积分" aria-live="polite">
+          <span aria-hidden="true">✨</span>
+          <strong id="gardenCoins">0</strong>
+        </div>
+        <button
+          class="garden-nav-button"
+          id="gardenButton"
+          type="button"
+          aria-label="打开艾比成长营"
+        >
+          <span aria-hidden="true">比</span>
+        </button>
+        <button
+          class="icon-button"
+          id="soundButton"
+          type="button"
+          aria-label="关闭音乐和音效"
+          aria-pressed="true"
+        >
+          <span id="soundIcon" aria-hidden="true">♪</span>
+        </button>
+        <button
+          class="icon-button"
+          id="voiceButton"
+          type="button"
+          aria-label="关闭小猪佩奇语音"
+          aria-pressed="true"
+        >
+          <span id="voiceIcon" aria-hidden="true">声</span>
+        </button>
+        <button class="avatar-button" id="profileButton" type="button" aria-label="查看小猪佩奇档案">
+          <img src="assets/peppa-pig-guide-v2.svg" alt="" />
+          <span class="sr-only" id="avatarText">小猪佩奇</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1">
+      <section class="screen intro-screen is-active" id="introScreen" aria-labelledby="introTitle">
+        <div class="intro-art" aria-hidden="true">
+          <span class="scene-spark scene-spark-one">✦</span>
+          <span class="scene-spark scene-spark-two">✦</span>
+          <span class="scene-spark scene-spark-three">◆</span>
+        </div>
+        <div class="intro-panel">
+          <div class="adventure-season"><span>专属</span> 小麦芽的个人冒险</div>
+          <p class="eyebrow">二年级上册 · 小麦芽专属语文通关游戏</p>
+          <h1 id="introTitle">小麦芽<br /><em>勇闯语文星球</em></h1>
+          <p class="intro-copy">
+            和小猪佩奇一起穿越八座单元岛，把课文重点、字词积累、必背古诗和阅读表达一关一关收入囊中，向期末终极试炼出发！
+          </p>
+
+          <form class="name-form" id="nameForm">
+            <input id="playerName" name="playerName" type="hidden" value="小麦芽" />
+            <div class="name-row character-start">
+              <img src="assets/peppa-pig-guide-v2.svg" alt="小猪佩奇冒险向导" />
+              <span class="character-copy">
+                <small>今日冒险搭档</small>
+                <strong>小猪佩奇已就位</strong>
+                <span>第一座单元岛正在等待点亮</span>
+              </span>
+              <button class="primary-button" type="submit">
+                <span id="startButtonText">进入冒险地图</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="intro-features" aria-label="游戏特色">
+            <span><i>8</i><b>单元岛</b><small>循序解锁</small></span>
+            <span><i>160+</i><b>闯关题</b><small>三份资料综合</small></span>
+            <span><i>3</i><b>终极试炼</b><small>挑战升级</small></span>
+          </div>
+          <div class="local-save-note" role="note">
+            <span class="save-note-icon" aria-hidden="true">✓</span>
+            <span>
+              <strong>进度会保存在这台设备</strong>
+              随时回来继续闯关，不用登录，也不会和其他同学的记录混在一起。
+            </span>
+          </div>
+        </div>
+        <figure class="hero-character">
+          <span class="mascot-speech" data-mascot-speech aria-live="polite">点我一下，认识一下！</span>
+          <span class="hero-orbit hero-orbit-one" aria-hidden="true">词</span>
+          <span class="hero-orbit hero-orbit-two" aria-hidden="true">句</span>
+          <span class="hero-orbit hero-orbit-three" aria-hidden="true">文</span>
+          <span class="mascot-platform" aria-hidden="true"></span>
+          <button
+            class="mascot-tap-target"
+            id="heroMascotButton"
+            data-mascot-greeter
+            type="button"
+            aria-label="和小猪佩奇打招呼，看她跳一跳"
+          >
+            <img
+              src="assets/peppa-pig-guide-v2.svg"
+              alt="活泼可爱的小猪佩奇"
+            />
+            <span class="mascot-action-hint">点我互动</span>
+          </button>
+          <figcaption>
+            <span aria-hidden="true">⚡</span>
+            <span><small>冒险向导 · Lv.1</small><strong>小猪佩奇</strong></span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="screen map-screen" id="mapScreen" aria-labelledby="mapTitle">
+        <div class="map-heading">
+          <div>
+            <p class="eyebrow">冒险地图</p>
+            <h2 id="mapTitle"><span id="mapPlayerName">小麦芽</span>今天去哪里闯关？</h2>
+          </div>
+          <div class="map-progress-card">
+            <div>
+              <small>秘境进度</small>
+              <strong><span id="completedCount">0</span> / 8</strong>
+            </div>
+            <div class="mini-progress" aria-hidden="true">
+              <span id="mapProgressBar"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="realm-map">
+          <img src="assets/realm-map.png" alt="八个单元组成的国风语文冒险地图" />
+          <div class="map-mist" aria-hidden="true"></div>
+          <div class="stage-nodes" id="stageNodes"></div>
+        </div>
+
+        <div class="daily-card coverage-card">
+          <span class="daily-icon coverage-icon" aria-hidden="true">全</span>
+          <div>
+            <small>三份二年级上册复习资料综合入题</small>
+            <strong>
+              已掌握 <b id="coverageMastered">0</b> / <b id="coverageQuestionCount">0</b> 道题，
+              对应资料中的 <b id="coverageItemCount">0</b> 条考点
+            </strong>
+          </div>
+          <span class="daily-reward" id="coveragePercent">0%</span>
+        </div>
+
+        <section class="final-exam-gate" aria-labelledby="finalExamTitle">
+          <div class="final-exam-heading">
+            <div>
+              <small>八座岛全部掌握后开启</small>
+              <h3 id="finalExamTitle">期末总复习 · 三大终极试炼</h3>
+              <p>连续通过字词能量塔、阅读探险森和表达星光港，领取终极大奖。</p>
+            </div>
+            <span class="final-prize-status" id="finalPrizeStatus">终极大奖待解锁</span>
+          </div>
+          <div class="final-stage-nodes" id="finalStageNodes"></div>
+          <div class="grand-prize-card" id="grandPrizeCard">
+            <span aria-hidden="true">👑</span>
+            <div>
+              <small>三关全部通过</small>
+              <strong>终极学霸星冠礼服＋50点梦想积分＋传说艾比挑战</strong>
+            </div>
+          </div>
+        </section>
+
+        <div class="daily-card garden-invite-card">
+          <span class="daily-icon" aria-hidden="true">比</span>
+          <div>
+            <small>答题星芒会让艾比长大</small>
+            <strong>升级同时提升武力值和生命值，再选择一项额外强化</strong>
+          </div>
+          <button class="primary-button garden-cta" id="openGardenButton" type="button">
+            去培养我的艾比 →
+          </button>
+        </div>
+      </section>
+
+      <section class="screen garden-screen" id="gardenScreen" aria-labelledby="gardenTitle">
+        <div class="garden-shell dream-home-shell">
+          <div class="garden-heading dream-home-heading">
+            <button class="back-button" id="backFromGardenButton" type="button">
+              <span aria-hidden="true">←</span> 地图
+            </button>
+            <div>
+              <p class="eyebrow">艾比成长冒险 · 星芒训练营</p>
+              <h2 id="gardenTitle">培养我的星芒艾比</h2>
+              <p>
+                每答对一道题，艾比都会吸收星芒。升级时武力值与生命值共同成长，还能选择本次额外强化方向。
+              </p>
+            </div>
+            <div class="garden-wallet dream-wallet">
+              <span
+                ><small>可用梦想积分</small><strong>✨ <b id="gardenCoinCount">0</b></strong></span
+              >
+              <span
+                ><small>艾比等级</small
+                ><strong>Lv. <b id="homeOverallProgress">1</b></strong></span
+              >
+            </div>
+          </div>
+
+          <article class="abby-adventure-card" aria-labelledby="abbyAdventureTitle">
+            <div class="abby-adventure-heading">
+              <div>
+                <p class="eyebrow">我的艾比 · 答题成长</p>
+                <h3 id="abbyAdventureTitle">星芒芽芽</h3>
+                <p>完成题目获得星芒，挑战每座单元岛的守护灵，让艾比从小小萌芽成长为传说伙伴。</p>
+              </div>
+              <span class="abby-level-badge" id="abbyLevelBadge">Lv.1 · 萌芽期</span>
+            </div>
+
+            <div class="abby-adventure-layout">
+              <section class="abby-hero-panel" aria-labelledby="abbyHeroName">
+                <span class="abby-scene-star star-one" aria-hidden="true">✦</span>
+                <span class="abby-scene-star star-two" aria-hidden="true">✦</span>
+                <span class="abby-scene-star star-three" aria-hidden="true">◆</span>
+                <div class="abby-orbit" aria-hidden="true">
+                  <i>文</i><i>勇</i><i>星</i>
+                </div>
+                <div class="abby-hero-model" id="abbyHeroModel">
+                  <span class="abby-aura" aria-hidden="true"></span>
+                  <span class="abby-soul-rings" id="abbySoulRings" aria-hidden="true"></span>
+                  <img id="abbyHeroImage" src="assets/abby-egg-v1.png" alt="正在等待孵化的星芒艾比蛋" />
+                  <img
+                    class="abby-equipped-weapon"
+                    id="abbyEquippedWeaponImage"
+                    src="assets/abby-weapon-star-sword-v1.png"
+                    alt=""
+                    hidden
+                  />
+                  <span class="abby-shadow" aria-hidden="true"></span>
+                </div>
+                <div class="abby-hero-nameplate">
+                  <small id="abbyEvolutionName">等待孵化 · 神秘艾比蛋</small>
+                  <h4 id="abbyHeroName">星芒艾比蛋</h4>
+                </div>
+
+                <div class="abby-color-card">
+                  <div>
+                    <span><small>当前颜色</small><strong id="abbyColorName">孵化后揭晓</strong></span>
+                    <em id="abbyColorLock">完成第一单元孵化，Lv.5 开放改色</em>
+                  </div>
+                  <div class="abby-color-picker" id="abbyColorPicker" aria-label="选择艾比颜色"></div>
+                </div>
+
+                <div class="abby-xp-card">
+                  <div><span>升级星芒</span><strong id="abbyXpText">0 / 18</strong></div>
+                  <span class="abby-xp-track"><i id="abbyXpBar"></i></span>
+                  <small id="abbyXpHint">再获得 18 点星芒升到 Lv.2</small>
+                </div>
+
+                <div class="abby-stat-grid">
+                  <div class="abby-stat energy-stat">
+                    <span aria-hidden="true">⚡</span>
+                    <small>能量值</small>
+                    <strong id="abbyEnergyValue">0</strong>
+                    <em>答题星芒转化</em>
+                  </div>
+                  <div class="abby-stat attack-stat">
+                    <span aria-hidden="true">⚔</span>
+                    <small>武力值</small>
+                    <strong id="abbyAttackValue">12</strong>
+                    <em id="abbyAttackBonus">基础成长</em>
+                  </div>
+                  <div class="abby-stat bond-stat">
+                    <span aria-hidden="true">♥</span>
+                    <small>心意值</small>
+                    <strong id="abbyBondValue">0</strong>
+                    <em>新掌握一道题 +1</em>
+                  </div>
+                  <div class="abby-stat spirit-stat">
+                    <span aria-hidden="true">✦</span>
+                    <small>灵力值</small>
+                    <strong id="abbySpiritValue">8</strong>
+                    <em id="abbySpiritBonus">升级与魂环成长</em>
+                  </div>
+                </div>
+
+                <div class="abby-upgrade-choice" id="abbyUpgradeChoice" hidden>
+                  <div>
+                    <small>升级成功 · 武力、生命、灵力已经共同提高</small>
+                    <strong>再选择一项本次额外强化</strong>
+                  </div>
+                  <div class="abby-upgrade-buttons">
+                    <button id="abbyAttackUpgradeButton" type="button">
+                      <span aria-hidden="true">⚔</span><strong>武力强化</strong><small>额外 +4 武力</small>
+                    </button>
+                    <button id="abbyHealthUpgradeButton" type="button">
+                      <span aria-hidden="true">♥</span><strong>生命强化</strong><small>额外 +18 生命</small>
+                    </button>
+                  </div>
+                </div>
+                <p class="abby-message" id="abbyGameMessage" aria-live="polite">
+                  去单元岛答题，带回第一束星芒吧！
+                </p>
+              </section>
+
+              <section class="abby-journey-panel" aria-labelledby="abbyJourneyTitle">
+                <div class="abby-section-heading">
+                  <div>
+                    <small>八岛成长之路</small>
+                    <h4 id="abbyJourneyTitle">选择已经完成的单元岛</h4>
+                  </div>
+                  <span><b id="abbyVictoryCount">0</b> / 8 已守护</span>
+                </div>
+                <div class="abby-growth-road" id="abbyGrowthRoad" aria-label="艾比成长形态路线"></div>
+
+                <section class="abby-weapon-vault" aria-labelledby="abbyWeaponTitle">
+                  <div class="abby-weapon-heading">
+                    <div>
+                      <small>星魂武器库 · 用梦想积分兑换</small>
+                      <h5 id="abbyWeaponTitle">选择艾比的专属武器</h5>
+                    </div>
+                    <span id="abbyEquippedWeaponName">暂未装备</span>
+                  </div>
+                  <div class="abby-weapon-shop" id="abbyWeaponShop"></div>
+                </section>
+
+                <div class="abby-guardian-road" id="abbyGuardianRoad"></div>
+
+                <div class="abby-battle-arena" id="abbyBattleArena">
+                  <div class="abby-battle-sky" aria-hidden="true"></div>
+                  <div class="abby-fighter abby-player-fighter">
+                    <span class="abby-fighter-label">我的艾比</span>
+                    <img id="abbyBattlePlayerImage" src="assets/abby-baby-v1.png" alt="准备战斗的星芒艾比" />
+                    <img
+                      class="abby-battle-weapon"
+                      id="abbyBattleWeaponImage"
+                      src="assets/abby-weapon-star-sword-v1.png"
+                      alt=""
+                      hidden
+                    />
+                    <div class="abby-battle-hp"><i id="abbyPlayerHpBar"></i></div>
+                    <small id="abbyPlayerHpText">80 / 80</small>
+                  </div>
+                  <span class="abby-versus" aria-hidden="true">VS</span>
+                  <div class="abby-fighter abby-guardian-fighter">
+                    <span class="abby-fighter-label" id="abbyGuardianName">花香绒灵</span>
+                    <span class="abby-guardian-model" id="abbyGuardianModel" aria-hidden="true">🌸</span>
+                    <div class="abby-battle-hp enemy"><i id="abbyGuardianHpBar"></i></div>
+                    <small id="abbyGuardianHpText">45 / 45</small>
+                  </div>
+                </div>
+
+                <div class="abby-battle-console">
+                  <div class="abby-battle-copy">
+                    <small id="abbyBattleKicker">第一单元守护灵</small>
+                    <strong id="abbyBattleTitle">花香绒灵在等待挑战</strong>
+                    <p id="abbyBattleLog">完成第一单元全部题目后，即可进行守关挑战。</p>
+                  </div>
+                  <button class="abby-battle-button" id="abbyBattleButton" type="button" disabled>
+                    完成第一单元后挑战
+                  </button>
+                </div>
+              </section>
+            </div>
+          </article>
+
+          <article class="home-estate-card dream-estate-card" aria-labelledby="homeEstateTitle" hidden>
+            <div class="home-estate-heading">
+              <div>
+                <p class="eyebrow">我的家 · 每一间都由我亲手设计</p>
+                <h3 id="homeEstateTitle">我的水光梦想庄园</h3>
+                <p>
+                  第一单元打开第一间房，第二至第四单元逐步建成一层四室；第五单元开始扩建二层，第八单元完成两层八间房。
+                </p>
+              </div>
+              <span class="home-tier-badge" id="homeTierBadge">等待领取</span>
+            </div>
+
+            <div class="home-reward-road" id="homeRewardRoad" aria-label="房屋通关奖励路线"></div>
+
+            <div class="home-estate-layout">
+              <section class="home-preview-panel" aria-labelledby="homePreviewTitle">
+                <div class="home-panel-heading">
+                  <div>
+                    <small>房屋外观</small>
+                    <h4 id="homePreviewTitle">通关第一单元后领取</h4>
+                  </div>
+                  <span id="homeNextReward">下一份礼物：小单间平房</span>
+                </div>
+
+                <div class="home-scene" id="homeScene" data-home-tier="0">
+                  <span class="estate-art-base" aria-hidden="true"></span>
+                  <span class="estate-art-reveal" aria-hidden="true"></span>
+                  <span class="estate-scene-shimmer" aria-hidden="true"></span>
+                  <div class="estate-room-progress" id="estateRoomProgress" aria-live="polite">
+                    <span class="estate-room-progress-icon" aria-hidden="true">🏠</span>
+                    <span>
+                      <small>庄园装修成果</small>
+                      <strong><b id="decoratedRoomCount">0</b> / 8 间已装修</strong>
+                    </span>
+                    <span class="estate-room-progress-dots" id="decoratedRoomDots" aria-hidden="true"></span>
+                  </div>
+                  <div class="estate-scene-controls">
+                    <button id="enterHomeRoomButton" type="button">
+                      <span aria-hidden="true">🚪</span><b>进入第一间房</b>
+                    </button>
+                    <button id="homeLightModeButton" type="button" aria-pressed="false">
+                      <span aria-hidden="true">✦</span><b>魔法灯光</b>
+                    </button>
+                  </div>
+                  <div class="home-zone-hotspots" aria-label="选择要装修的房间">
+                    <button class="home-zone-hotspot spot-loft" type="button" data-home-room="bedroom">
+                      <i aria-hidden="true"></i><span>星光卧室</span>
+                    </button>
+                    <button class="home-zone-hotspot spot-greenhouse" type="button" data-home-room="study">
+                      <i aria-hidden="true"></i><span>阅读书房</span>
+                    </button>
+                    <button class="home-zone-hotspot spot-lounge" type="button" data-home-room="living">
+                      <i aria-hidden="true"></i><span>水光客厅</span>
+                    </button>
+                    <button class="home-zone-hotspot spot-terrace" type="button" data-home-room="dining">
+                      <i aria-hidden="true"></i><span>花灯餐厨</span>
+                    </button>
+                    <button class="home-zone-hotspot spot-art" type="button" data-home-room="art">
+                      <i aria-hidden="true"></i><span>二层 · 彩虹画室</span>
+                    </button>
+                    <button class="home-zone-hotspot spot-music" type="button" data-home-room="music">
+                      <i aria-hidden="true"></i><span>二层 · 云朵音乐室</span>
+                    </button>
+                    <button class="home-zone-hotspot spot-playroom" type="button" data-home-room="playroom">
+                      <i aria-hidden="true"></i><span>二层 · 童话游戏室</span>
+                    </button>
+                    <button class="home-zone-hotspot spot-observatory" type="button" data-home-room="observatory">
+                      <i aria-hidden="true"></i><span>二层 · 月光观星房</span>
+                    </button>
+                  </div>
+                  <div class="estate-yard-decor" id="yardDecorLayer" aria-label="已经摆放的庭院设施"></div>
+                  <span class="estate-sun" aria-hidden="true"></span>
+                  <span class="estate-cloud cloud-one" aria-hidden="true"></span>
+                  <span class="estate-cloud cloud-two" aria-hidden="true"></span>
+                  <div class="estate-building" aria-hidden="true">
+                    <span class="estate-roof"></span>
+                    <span class="estate-chimney"></span>
+                    <span class="estate-window window-one"></span>
+                    <span class="estate-window window-two"></span>
+                    <span class="estate-door"></span>
+                    <span class="estate-balcony"></span>
+                  </div>
+                  <span class="estate-yard" aria-hidden="true">🌷 🌼 🌿</span>
+                  <span class="estate-pool" aria-hidden="true"><i></i></span>
+                  <span class="estate-column column-one" aria-hidden="true"></span>
+                  <span class="estate-column column-two" aria-hidden="true"></span>
+                  <span class="estate-garland" aria-hidden="true">✦ ✦ ✦</span>
+                  <div class="estate-vehicle" id="homeVehicle">
+                    <span id="homeVehicleIcon" aria-hidden="true">🎁</span>
+                    <small id="homeVehicleName">等待第一单元赠送</small>
+                  </div>
+                  <div
+                    class="garden-character estate-character"
+                    id="gardenCharacter"
+                    data-outfit="starter"
+                  >
+                    <img
+                      id="gardenAvatar"
+                      src="assets/peppa-pig-guide-v2.svg"
+                      alt="站在梦想家园前的小猪佩奇"
+                    />
+                    <span class="outfit-spark" aria-hidden="true"></span>
+                    <span class="outfit-label" id="gardenOutfitLabel">冒险常服</span>
+                  </div>
+                  <div class="home-lock-note" id="homeLockNote">
+                    <span aria-hidden="true">🔐</span>
+                    <strong>完成第一单元</strong>
+                    <small>免费领取小单间平房和入门单车</small>
+                  </div>
+                </div>
+                <p class="home-message" id="homeMessage" aria-live="polite">
+                  每完成一个单元，回家看看都会有新变化。
+                </p>
+
+                <div class="house-upgrade-card">
+                  <span class="house-upgrade-icon" id="houseUpgradeIcon" aria-hidden="true"
+                    >🏠</span
+                  >
+                  <span class="house-upgrade-copy">
+                    <small>当前房间建造任务</small>
+                    <strong id="houseUpgradeName">第一间 · 星光卧室</strong>
+                    <span id="houseUpgradeDescription">进入精装空房，逐件购买并自动摆放家具</span>
+                  </span>
+                  <button class="shop-buy-button" id="houseUpgradeButton" type="button" disabled>
+                    尚未解锁
+                  </button>
+                </div>
+              </section>
+
+              <section class="home-decoration-panel" aria-labelledby="homeDecorationTitle">
+                <div class="home-panel-heading">
+                  <div>
+                    <small>2.5D 固定装修 · 购买后按效果图自动摆到标准位置</small>
+                    <h4 id="homeDecorationTitle">正在进入第一间空房</h4>
+                  </div>
+                  <div class="room-builder-actions">
+                    <span id="homeDecorationCount">本房间 0 / 6</span>
+                    <button id="closeRoomBuilderButton" type="button">返回庄园</button>
+                  </div>
+                </div>
+
+                <div class="home-theme-tabs" id="homeThemeTabs" aria-label="选择装修风格"></div>
+
+                <div class="home-room-tabs" id="homeRoomTabs" aria-label="房间建造顺序"></div>
+
+                <div
+                  class="home-room dream-room"
+                  id="homeRoom"
+                  data-theme="fairytale"
+                  data-room="bedroom"
+                >
+                  <span class="room-art-base" aria-hidden="true"></span>
+                  <span class="room-art-reveal" aria-hidden="true"></span>
+                  <span class="room-depth-frame" aria-hidden="true"></span>
+                  <span class="room-ceiling-glow" aria-hidden="true"></span>
+                  <span class="room-window" aria-hidden="true"><i></i></span>
+                  <span class="room-wall-trim" aria-hidden="true"></span>
+                  <span class="room-floor-pattern" aria-hidden="true"></span>
+                  <span class="room-chandelier" aria-hidden="true">✦</span>
+                  <span class="room-main-furniture" aria-hidden="true"></span>
+                  <span class="room-side-feature" aria-hidden="true"></span>
+                  <span class="room-signature" aria-hidden="true"></span>
+                  <div class="room-furnishings" id="homeRoomFurnishings"></div>
+                  <p class="room-placement-hint" id="roomPlacementHint">
+                    买下家具后，会自动摆到效果图中的标准位置
+                  </p>
+                  <div
+                    class="furniture-edit-toolbar"
+                    id="furnitureEditToolbar"
+                    role="toolbar"
+                    aria-label="家具摆放工具"
+                    hidden
+                  >
+                    <strong id="selectedFurnitureName">已选择家具</strong>
+                    <button id="shrinkFurnitureButton" type="button" aria-label="缩小家具">− 缩小</button>
+                    <button id="growFurnitureButton" type="button" aria-label="放大家具">＋ 放大</button>
+                    <button id="rotateFurnitureButton" type="button" aria-label="让家具沿地面朝左">↙ 朝左</button>
+                    <button id="flipFurnitureButton" type="button" aria-label="让家具沿地面朝右">↘ 朝右</button>
+                    <button id="storeFurnitureButton" type="button">收回仓库</button>
+                    <button id="finishFurnitureButton" type="button">✓ 放好了</button>
+                  </div>
+                  <p class="room-empty-note" id="homeRoomEmptyNote">
+                    这是一间空房。先从底部选择壁纸，再摆入立体家具吧
+                  </p>
+                </div>
+
+                <div class="theme-progress-card">
+                  <span id="homeThemeIcon" aria-hidden="true">🏰</span>
+                  <span
+                    ><small id="homeThemeSubtitle">完成六件布置并通过对应单元，逐间扩建两层小屋</small
+                    ><strong id="homeThemeName">第一间 · 星光卧室</strong></span
+                  >
+                  <span class="theme-progress-track"><i id="homeThemeProgressBar"></i></span>
+                  <b id="homeThemeProgressText">0%</b>
+                </div>
+
+                <div class="home-shop-grid" id="homeFurnitureShop"></div>
+                <button class="next-room-button" id="nextRoomButton" type="button" hidden>
+                  打开下一间房 →
+                </button>
+              </section>
+            </div>
+
+            <section class="yard-studio" aria-labelledby="yardStudioTitle">
+              <div class="yard-studio-heading">
+                <div>
+                  <p class="eyebrow">终极挑战奖励 · 梦想庭院</p>
+                  <h4 id="yardStudioTitle">通过三套试卷，打开会生长的终极庭院</h4>
+                  <p>字词、阅读、表达三大终极试炼全部通过后，开放鲜花种植、泡泡泳池、花园餐厅和更多户外设施。</p>
+                </div>
+                <span id="yardDecorationCount">庭院 0 / 9</span>
+              </div>
+              <div class="yard-studio-layout">
+                <div class="yard-preview" id="yardPreview">
+                  <div class="yard-preview-items" id="yardPreviewItems"></div>
+                  <p class="yard-empty-note" id="yardEmptyNote">挑一件喜欢的设施，开始搭建屋前庭院吧</p>
+                </div>
+                <div class="yard-shop-grid" id="yardShopGrid"></div>
+              </div>
+              <section class="flower-planting-panel" id="flowerPlantingPanel" hidden>
+                <div>
+                  <p class="eyebrow">鲜花种植区</p>
+                  <h5>播种、浇水、晒太阳，再把鲜花收进花篮</h5>
+                  <small id="flowerGardenStatus">建造鲜花种植花圃后开始播种</small>
+                </div>
+                <div class="flower-plot-grid" id="flowerPlotGrid" aria-label="鲜花种植花圃"></div>
+              </section>
+            </section>
+
+            <section class="vehicle-studio" aria-labelledby="vehicleStudioTitle">
+              <div class="vehicle-studio-copy">
+                <p class="eyebrow">梦想车库</p>
+                <h4 id="vehicleStudioTitle">从单车一路升级到星光房车</h4>
+                <p>每一辆车都要按顺序换购，升级后会停在自己的新家门口。</p>
+                <div class="vehicle-road" id="vehicleRoad" aria-label="车辆升级路线"></div>
+              </div>
+              <div class="vehicle-showroom" id="vehicleShowroom" data-vehicle-level="0">
+                <span class="showroom-stars" aria-hidden="true">✦ · ✦ · ✦</span>
+                <div class="vehicle-model" aria-hidden="true">
+                  <span class="vehicle-body"></span><span class="vehicle-cabin"></span>
+                  <span class="vehicle-wheel wheel-left"></span
+                  ><span class="vehicle-wheel wheel-right"></span>
+                </div>
+                <span class="vehicle-upgrade-icon" id="vehicleUpgradeIcon" aria-hidden="true"
+                  >🚲</span
+                >
+              </div>
+              <div class="vehicle-upgrade-card">
+                <span class="vehicle-upgrade-copy">
+                  <small>当前座驾</small>
+                  <strong id="vehicleUpgradeName">入门单车</strong>
+                  <span id="vehicleUpgradeDescription">通关第一单元免费赠送</span>
+                </span>
+                <button class="shop-buy-button" id="vehicleUpgradeButton" type="button" disabled>
+                  尚未解锁
+                </button>
+              </div>
+            </section>
+          </article>
+
+          <article
+            class="neighbor-estate-card"
+            id="neighborEstateCard"
+            aria-labelledby="neighborTitle"
+            hidden
+          >
+            <div class="neighbor-estate-heading">
+              <div>
+                <p class="eyebrow">双人共建 · 闺蜜邻居</p>
+                <h3 id="neighborTitle">邀请小闺蜜住到隔壁</h3>
+                <p>
+                  两个人分别闯关，答题记录、分数、积分和通关进度只保存在各自设备。加入邻居后只分享小屋外观、装修和车辆展示，还可以互相串门。
+                </p>
+              </div>
+              <span class="neighbor-status-pill" id="neighborStatus">还没有邻居</span>
+            </div>
+
+            <div class="neighbor-setup" id="neighborSetup">
+              <div class="neighbor-setup-copy">
+                <span class="neighbor-setup-icon" aria-hidden="true">👭</span>
+                <div>
+                  <strong>一人创建邀请码，另一人输入邀请码</strong>
+                  <p>
+                    每个邀请码只能住两位小朋友。手机或 iPad
+                    会自动记住自己的小屋，请不要清除浏览器数据。
+                  </p>
+                </div>
+              </div>
+              <div class="neighbor-setup-actions">
+                <label class="neighbor-field">
+                  <span>我的小名</span>
+                  <input
+                    id="neighborNameInput"
+                    type="text"
+                    value="小冒险家"
+                    maxlength="12"
+                    autocomplete="nickname"
+                    placeholder="例如：小桃子"
+                  />
+                </label>
+                <button class="neighbor-create-button" id="createNeighborButton" type="button">
+                  创建我的邀请码
+                </button>
+                <span class="neighbor-or">或</span>
+                <label class="neighbor-field invite-field">
+                  <span>闺蜜的邀请码</span>
+                  <input
+                    id="neighborInviteInput"
+                    type="text"
+                    maxlength="6"
+                    inputmode="text"
+                    autocapitalize="characters"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="输入 6 位邀请码"
+                  />
+                </label>
+                <button class="neighbor-join-button" id="joinNeighborButton" type="button">
+                  加入她的隔壁
+                </button>
+              </div>
+            </div>
+
+            <div class="neighbor-connected" id="neighborConnected" hidden>
+              <div class="neighbor-toolbar">
+                <div>
+                  <small>闺蜜邀请码</small>
+                  <strong id="neighborInviteCode">------</strong>
+                </div>
+                <button id="copyInviteButton" type="button">复制邀请码</button>
+                <button id="refreshNeighborButton" type="button">刷新邻居</button>
+              </div>
+
+              <div class="neighbor-shared-banner">
+                <span class="neighbor-shared-icon" aria-hidden="true">🌈</span>
+                <div>
+                  <small>共同装扮力</small>
+                  <strong><span id="neighborCombinedPoints">0</span> 点装扮值</strong>
+                  <span id="neighborSharedName">等待一起建造</span>
+                </div>
+                <div class="neighbor-shared-meter" aria-hidden="true">
+                  <span id="neighborSharedProgress"></span>
+                </div>
+                <small id="neighborSharedNext">邀请闺蜜后开始共同建设</small>
+              </div>
+
+              <div
+                class="neighbor-houses"
+                id="neighborHouses"
+                aria-label="闺蜜邻居的两栋小屋"
+              ></div>
+              <div
+                class="neighbor-reward-road"
+                id="neighborRewardRoad"
+                aria-label="共同建设奖励路线"
+              ></div>
+              <p class="neighbor-message" id="neighborMessage" aria-live="polite">
+                装修或升级座驾后，邻居展示会自动更新；答题记录不会上传。
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen play-screen" id="playScreen" aria-labelledby="questionTitle">
+        <div class="play-shell">
+          <div class="play-header">
+            <button class="back-button" id="backToMapButton" type="button">
+              <span aria-hidden="true">←</span> 地图（不保存）
+            </button>
+            <div class="stage-label">
+              <span id="stageEmoji" aria-hidden="true">🎋</span>
+              <div>
+                <small id="stageKicker">第一单元</small>
+                <strong id="stageName">花香故园岛</strong>
+              </div>
+            </div>
+            <div class="play-header-tools">
+              <button class="save-progress-button" id="saveProgressButton" type="button">
+                <span aria-hidden="true">✓</span> 保存并退出
+              </button>
+              <button class="hint-button" id="hintButton" type="button">
+                <span aria-hidden="true">💡</span>
+                锦囊 <strong id="hintCount">2</strong>
+              </button>
+            </div>
+          </div>
+
+          <div class="quest-progress-row">
+            <div class="quest-progress" aria-label="本关进度">
+              <span id="questProgressBar"></span>
+            </div>
+            <span id="questCounter">1 / 5</span>
+          </div>
+
+          <div class="question-card" id="questionCard">
+            <div class="question-meta">
+              <span class="type-badge" id="typeBadge">看拼音写词语</span>
+              <span class="combo-badge" id="comboBadge">连击 0</span>
+              <button class="read-aloud-button" id="readQuestionButton" type="button">
+                <span aria-hidden="true">🔊</span> 听小猪佩奇读题
+              </button>
+            </div>
+
+            <p class="source-label" id="sourceLabel">《全册知识点汇总》· 第6页</p>
+            <h2 id="questionTitle">把这枚拼音竹简补完整</h2>
+            <div class="prompt-box" id="promptBox"></div>
+            <div class="answer-area" id="answerArea"></div>
+
+            <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+            <div class="hint-panel" id="hintPanel" hidden></div>
+
+            <div class="question-actions">
+              <button class="ghost-button" id="skipButton" type="button">稍后再想</button>
+              <button class="primary-button check-button" id="checkButton" type="button">
+                检查答案
+              </button>
+              <button class="primary-button next-button" id="nextButton" type="button" hidden>
+                下一题 <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="companion-card" aria-label="灵狐提示">
+            <div class="fox-avatar" aria-hidden="true">狐</div>
+            <div>
+              <small>灵狐 · 墨墨</small>
+              <p id="companionText">别急，先读清题目。会的题先拿下，难题慢慢拆。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="resultScreen" aria-labelledby="resultTitle">
+        <div class="result-card">
+          <div class="result-glow" aria-hidden="true"></div>
+          <div class="result-seal" id="resultSeal" aria-hidden="true">通</div>
+          <p class="eyebrow" id="resultEyebrow">花香故园岛 · 闯关完成</p>
+          <h2 id="resultTitle">你和小猪佩奇点亮了第一座岛！</h2>
+          <p id="resultMessage">字词灵力正在恢复，下一座秘境已经开启。</p>
+
+          <div class="earned-stars" id="earnedStars" aria-label="本关获得星级"></div>
+
+          <div class="result-stats">
+            <div>
+              <small>本关星芒</small>
+              <strong id="resultStars">0</strong>
+            </div>
+            <div>
+              <small>获得梦想积分</small>
+              <strong>+<span id="resultCoins">0</span></strong>
+            </div>
+            <div>
+              <small>最佳连击</small>
+              <strong id="resultCombo">0</strong>
+            </div>
+            <div>
+              <small>完成题目</small>
+              <strong id="resultQuestions">5</strong>
+            </div>
+          </div>
+
+          <div class="badge-unlock" id="badgeUnlock" hidden>
+            <span aria-hidden="true">🏮</span>
+            <div>
+              <small>获得新徽章</small>
+              <strong id="badgeName">识字小侠</strong>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="ghost-button" id="replayButton" type="button">继续未掌握题</button>
+            <button class="primary-button" id="continueButton" type="button">
+              返回地图 <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button
+      class="roaming-mascot"
+      id="roamingMascotButton"
+      data-mascot-greeter
+      type="button"
+      aria-label="和正在巡游的小猪佩奇打招呼"
+    >
+      <span class="roaming-mascot-speech" data-mascot-speech aria-live="polite">嗨，我在这里！</span>
+      <span class="roaming-mascot-shadow" aria-hidden="true"></span>
+      <img src="assets/peppa-pig-guide-v2.svg" alt="" />
+      <span class="roaming-mascot-hint">点我</span>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+    <dialog class="visit-dialog" id="visitDialog" aria-labelledby="visitTitle">
+      <button class="dialog-close" id="closeVisitButton" type="button" aria-label="结束串门">
+        ×
+      </button>
+      <div class="visit-heading">
+        <span class="visit-heading-icon" aria-hidden="true">🎀</span>
+        <div>
+          <p class="eyebrow">闺蜜串门时间</p>
+          <h2 id="visitTitle"><span id="visitFriendName">小闺蜜</span>的小屋</h2>
+          <p>这里只参观对方主动分享的小屋外观、装修和车辆，不会读取或改动答题记录、梦想积分和通关进度。</p>
+        </div>
+      </div>
+      <div class="visit-home-scene" id="visitHomeScene" data-home-tier="0">
+        <span class="visit-sun" aria-hidden="true">☀️</span>
+        <span class="visit-house-icon" id="visitHouseIcon" aria-hidden="true">🏕️</span>
+        <span class="visit-vehicle-icon" id="visitVehicleIcon" aria-hidden="true">🛴</span>
+        <span class="visit-garden-flowers" aria-hidden="true">🌷 🌼 🌸 🌿</span>
+      </div>
+      <div class="visit-home-summary">
+        <div>
+          <small>她的房屋</small>
+          <strong id="visitHomeName">正在准备第一套房屋</strong>
+        </div>
+        <div>
+          <small>装修进度</small>
+          <strong id="visitInteriorProgress">0 级</strong>
+        </div>
+        <div>
+          <small>小屋装扮力</small>
+          <strong id="visitHomeStylePoints">0 点</strong>
+        </div>
+      </div>
+      <section class="visit-furniture-section" aria-labelledby="visitFurnitureTitle">
+        <div>
+          <small>她亲手布置的房间</small>
+          <h3 id="visitFurnitureTitle">家具与摆设</h3>
+        </div>
+        <div class="visit-furniture-list" id="visitFurnitureList"></div>
+      </section>
+      <button class="visit-return-button" id="visitReturnButton" type="button">
+        串门结束，回到邻居小院
+      </button>
+    </dialog>
+
+    <dialog class="profile-dialog" id="profileDialog">
+      <button class="dialog-close" id="closeProfileButton" type="button" aria-label="关闭">
+        ×
+      </button>
+      <img
+        class="profile-avatar"
+        id="profileAvatar"
+        src="assets/peppa-pig-guide-v2.svg"
+        alt="小猪佩奇"
+      />
+      <h2 id="profileName">小猪佩奇</h2>
+      <p>她是小麦芽的语文冒险向导。每位小朋友的文境探险记录只保存在自己的设备上。</p>
+      <div class="profile-local-save" role="note">
+        <strong>🔒 本机独立存档</strong>
+        <span>同一网址在不同手机或 iPad 上会生成相互独立的进度。更换设备或清除浏览器数据后，不会自动同步回来。</span>
+      </div>
+      <div class="audio-guide">
+        <span><strong>♪</strong> 欢快纯音乐与按键音</span>
+        <span><strong>声</strong> 豆包佩奇猪 3.0 可爱女声陪伴</span>
+      </div>
+      <div class="voice-style-panel">
+        <label for="voiceStyleSelect">
+          <span>小猪佩奇的播报风格</span>
+          <select id="voiceStyleSelect" name="voiceStyle">
+            <option value="adventure">活泼冒险</option>
+            <option value="gentle">温柔鼓励</option>
+            <option value="teacher">认真讲解</option>
+            <option value="celebrate">开心庆祝</option>
+          </select>
+        </label>
+        <button class="voice-preview-button" id="voicePreviewButton" type="button">
+          <span aria-hidden="true">▶</span> 试听这个风格
+        </button>
+        <small id="voiceStatus" role="status">自动使用设备上的中文语音</small>
+      </div>
+      <div class="profile-summary">
+        <span><strong id="profileStars">0</strong><small>星芒</small></span>
+        <span><strong id="profileCoins">0</strong><small>梦想积分</small></span>
+        <span><strong id="profileStages">0</strong><small>已通关</small></span>
+        <span><strong id="profileBadges">0</strong><small>徽章</small></span>
+      </div>
+      <button class="danger-link" id="resetButton" type="button">清空这台设备的全部冒险记录</button>
+    </dialog>
+
+    <script src="primary-stages.js?v=20261206-mobile-v1"></script>
+    <script src="full-review-bank.js?v=20261206-mobile-v1"></script>
+    <script src="final-exams.js?v=20261206-mobile-v1"></script>
+    <script src="app.js?v=20261206-mobile-v1"></script>
+  </body>
+</html>
